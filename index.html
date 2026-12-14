@@ -127,8 +127,71 @@ footer {
         <h3>🕹️ Coming Soon</h3>
         <p>More exciting games are coming!</p>
     </div>
-</section>
+<div class="game-card" id="guess-game">
+    <h3>🎯 Number Guessing Game</h3>
+    <p>Guess a number between 1 and 20!</p>
 
+    <input
+        type="number"
+        id="guessInput"
+        min="1"
+        max="20"
+        placeholder="Enter your number"
+        style="padding:12px;width:80%;margin:15px;border-radius:8px;"
+    >
+
+    <br>
+
+    <button onclick="checkGuess()">GUESS</button>
+
+    <p id="guessMessage" style="margin-top:15px;"></p>
+    <p>Attempts: <span id="attempts">0</span></p>
+
+    <button onclick="restartGame()">RESTART</button>
+</div>
+
+<script>
+let secretNumber = Math.floor(Math.random() * 20) + 1;
+let attempts = 0;
+let gameOver = false;
+
+function checkGuess() {
+    if (gameOver) return;
+
+    let input = document.getElementById("guessInput");
+    let guess = Number(input.value);
+    let message = document.getElementById("guessMessage");
+
+    if (!Number.isInteger(guess) || guess < 1 || guess > 20) {
+        message.textContent = "Enter a number from 1 to 20!";
+        return;
+    }
+
+    attempts++;
+    document.getElementById("attempts").textContent = attempts;
+
+    if (guess === secretNumber) {
+        message.textContent = "🎉 YOU WIN! Correct Number!";
+        gameOver = true;
+    } else if (guess < secretNumber) {
+        message.textContent = "📈 Too LOW! Try a bigger number!";
+    } else {
+        message.textContent = "📉 Too HIGH! Try a smaller number!";
+    }
+
+    input.value = "";
+}
+
+function restartGame() {
+    secretNumber = Math.floor(Math.random() * 20) + 1;
+    attempts = 0;
+    gameOver = false;
+
+    document.getElementById("attempts").textContent = "0";
+    document.getElementById("guessMessage").textContent = "";
+    document.getElementById("guessInput").value = "";
+}
+</script>
 <section class="hero" id="about">
     <h2>ABOUT US</h2>
     <p>A gaming website made with passion.</p>
