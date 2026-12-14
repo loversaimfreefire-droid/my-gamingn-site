@@ -190,7 +190,18 @@ function restartGame() {
     document.getElementById("attempts").textContent = "0";
     document.getElementById("guessMessage").textContent = "";
     document.getElementById("guessInput").value = "";
-}
+
+<div class="game-card" id="rps-game">
+    <h3>🪨 Rock Paper Scissors</h3>
+    <p>Choose your move!</p>
+
+    <button onclick="playRPS('Rock')">🪨 Rock</button>
+    <button onclick="playRPS('Paper')">📄 Paper</button>
+    <button onclick="playRPS('Scissors')">✂️ Scissors</button>
+
+    <p id="rpsResult"></p>
+</div>
+
 </script>
 <section class="hero" id="about">
     <h2>ABOUT US</h2>
@@ -202,7 +213,29 @@ function restartGame() {
 </footer>
 
 <script>
-function playGame() {
+function playGame(
+function playRPS(player) {
+    let choices = ["Rock", "Paper", "Scissors"];
+    let computer = choices[Math.floor(Math.random() * 3)];
+
+    let result = "";
+
+    if (player === computer) {
+        result = "🤝 Draw!";
+    } else if (
+        (player === "Rock" && computer === "Scissors") ||
+        (player === "Paper" && computer === "Rock") ||
+        (player === "Scissors" && computer === "Paper")
+    ) {
+        result = "🎉 You Win!";
+    } else {
+        result = "😢 Computer Wins!";
+    }
+
+    document.getElementById("rpsResult").textContent =
+        "You: " + player + " | Computer: " + computer + " | " + result;
+}
+) {
     let number = Math.floor(Math.random() * 10) + 1;
     document.getElementById("result").innerHTML =
     "🎉 Your lucky number is " + number;
